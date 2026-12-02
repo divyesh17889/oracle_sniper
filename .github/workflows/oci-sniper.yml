@@ -7,13 +7,13 @@ name: OCI A1 Sniper
 
 on:
   schedule:
-    # Every 15 min. GitHub cron is best-effort and can start a few minutes late.
-    - cron: "*/15 * * * *"
+    # Backup only, once an hour: every run starts the next run itself (last step).
+    - cron: "7 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
-  actions: write # lets the job disable this workflow after success
+  actions: write # lets the job disable this workflow after success and start the next run
 
 concurrency:
   group: oci-sniper
@@ -67,3 +67,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow disable oci-sniper.yml --repo "${{ github.repository }}"
+
+      - name: Start the next run (no instance yet)
+        if: steps.snipe.outputs.done != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run oci-sniper.yml --repo "${{ github.repository }}"
