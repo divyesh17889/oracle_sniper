@@ -88,7 +88,7 @@ def parse_shapes(raw):
                 ocpus, mem = part.strip().split(":")
                 shapes.append((float(ocpus), float(mem)))
     except ValueError:
-        fail("SHAPE_CONFIGS must look like '2:12,1:6'")
+        fail("SHAPE_CONFIGS must look like '2:12,2:8'")
     if not shapes:
         fail("SHAPE_CONFIGS is empty")
     return shapes
