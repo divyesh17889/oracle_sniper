@@ -125,7 +125,7 @@ if not IS_FLEX:
 BOOT_VOLUME_GB = int(env("BOOT_VOLUME_GB", "100"))
 DISPLAY_NAME = env("DISPLAY_NAME", "free-arm-server")
 OS_NAME = env("OS_NAME", "Canonical Ubuntu")
-OS_VERSION = env("OS_VERSION", "24.04")
+OS_VERSION = env("OS_VERSION", "22.04")
 
 RETRY_INTERVAL = int(env("RETRY_INTERVAL_SECONDS", "60"))
 RUN_MINUTES = float(env("RUN_MINUTES", "25"))  # how long one run keeps trying
